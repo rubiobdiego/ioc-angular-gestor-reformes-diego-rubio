@@ -1,41 +1,55 @@
 <h2>Filtrar tasques</h2>
 
 <form
-  #formulari="ngForm"
   class="filtres"
-  (ngSubmit)="aplicar(formulari)"
+  [formGroup]="formulari"
+  (ngSubmit)="aplicar()"
 >
   <div class="camp">
     <label for="text-cerca">Text de cerca</label>
 
     <input
       id="text-cerca"
-      name="text"
       type="text"
-      [(ngModel)]="text"
-      #cerca="ngModel"
+      formControlName="text"
       required
-      minlength="3"
-      aria-describedby="ajuda-cerca error-cerca"
-      [attr.aria-invalid]="
-        (cerca.dirty || cerca.touched || formulari.submitted)
-        && (cerca.invalid || !cercaValida)
-      "
+      aria-describedby="ajuda-cerca estat-cerca error-cerca"
+      [attr.aria-invalid]="mostrarErrors"
     />
 
     <p id="ajuda-cerca" class="ajuda">
       Escriu almenys 3 caràcters per cercar.
     </p>
 
+    <p id="estat-cerca" class="estat-cerca" role="status">
+      @if (estatFormulari() === 'PENDING') {
+        Comprovant resultats a l'API...
+      } @else if (formulari.controls.text.valid) {
+        Text de cerca validat.
+      }
+    </p>
+
     <div id="error-cerca" class="error" role="alert">
-      @if (
-        (cerca.dirty || cerca.touched || formulari.submitted)
-        && (cerca.invalid || !cercaValida)
-      ) {
-        @if (cerca.hasError('required')) {
-          El text de cerca és obligatori.
-        } @else {
-          Escriu com a mínim 3 caràcters.
+      @if (mostrarErrors) {
+        @if (formulari.controls.text.hasError('required')) {
+          <p>El text de cerca és obligatori.</p>
+        } @else if (formulari.controls.text.hasError('minlength')) {
+          <p>Escriu com a mínim 3 caràcters.</p>
+        } @else if (formulari.controls.text.hasError('senseResultats')) {
+          <p>No s'han trobat tasques amb aquest text.</p>
+        } @else if (formulari.controls.text.hasError('apiNoDisponible')) {
+          <p>
+            No s'ha pogut comprovar la cerca.
+            Revisa que l'API estigui en marxa.
+          </p>
+
+          <button
+            type="button"
+            class="secundari"
+            (click)="revalidar()"
+          >
+            Tornar a comprovar
+          </button>
         }
       }
     </div>
@@ -44,11 +58,7 @@
   <div class="camp">
     <label for="categoria-cerca">Categoria</label>
 
-    <select
-      id="categoria-cerca"
-      name="categoria"
-      [(ngModel)]="categoria"
-    >
+    <select id="categoria-cerca" formControlName="categoria">
       <option value="">Totes les categories</option>
 
       @for (opcio of categories; track opcio) {
@@ -60,7 +70,7 @@
   <div class="accions">
     <button
       type="submit"
-      [disabled]="formulari.invalid || !cercaValida"
+      [disabled]="estatFormulari() !== 'VALID'"
     >
       Aplicar filtres
     </button>
@@ -68,9 +78,42 @@
     <button
       type="button"
       class="secundari"
-      (click)="restablir(formulari)"
+      (click)="restablir()"
     >
       Restablir
     </button>
   </div>
 </form>
+
+<section class="historial" aria-labelledby="titol-historial">
+  <h3 id="titol-historial">Historial de cerques</h3>
+
+  @if (historial.cerques().length > 0) {
+    <p class="ajuda">
+      Prem una cerca per recuperar-la al formulari
+      i després aplica els filtres.
+    </p>
+
+    <ul class="llista-historial">
+      @for (cerca of historial.cerques(); track $index) {
+        <li>
+          <button type="button" (click)="recuperar(cerca)">
+            <span>{{ cerca.text }}</span>
+
+            <span class="categoria-historial">
+              {{ cerca.categoria || 'Totes les categories' }}
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Encara no hi ha cerques vàlides desades.</p>
+  }
+
+  @if (historial.errorPersistencia()) {
+    <p class="error" role="alert">
+      No s'ha pogut accedir a l'historial del navegador.
+    </p>
+  }
+</section>

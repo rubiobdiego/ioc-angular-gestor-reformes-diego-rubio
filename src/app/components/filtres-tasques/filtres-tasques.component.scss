@@ -1,8 +1,12 @@
+:host {
+  display: block;
+}
+
 .filtres {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   padding: 16px;
   border: 1px solid #d6dfe8;
   border-radius: 8px;
@@ -22,8 +26,8 @@ label {
 
 input,
 select {
-  width: 100%;
   box-sizing: border-box;
+  width: 100%;
   padding: 8px;
   border: 1px solid #64748b;
   border-radius: 4px;
@@ -64,10 +68,55 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.ajuda {
+.ajuda,
+.estat-cerca {
   font-size: 0.9rem;
+}
+
+.estat-cerca {
+  color: #14532d;
 }
 
 .error {
   color: #b3261e;
+}
+
+.historial {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #d6dfe8;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.historial h3 {
+  margin-top: 0;
+}
+
+.llista-historial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.llista-historial li {
+  max-width: 100%;
+}
+
+.llista-historial button {
+  max-width: 100%;
+  background-color: white;
+  color: #235789;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.categoria-historial {
+  display: block;
+  margin-top: 4px;
+  color: #334155;
+  font-size: 0.85rem;
 }
