@@ -1,30 +1,40 @@
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { App } from './app.component';
-import { TasquesService } from './services/tasques.service';
+import { environment } from '../environments/environment';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [
-        {
-          provide: TasquesService,
-          useValue: {
-            obtenirTasques: () => of([]),
-          },
-        },
-      ],
+      providers: [provideHttpClientTesting()],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  afterEach(() => {
+    TestBed.inject(HttpTestingController).verify();
+  });
+
+  function crearApp() {
     const fixture = TestBed.createComponent(App);
+
+    TestBed.inject(HttpTestingController)
+      .expectOne(environment.apiUrl + '/tasques')
+      .flush([]);
+
+    return fixture;
+  }
+
+  it('should create the app', () => {
+    const fixture = crearApp();
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = crearApp();
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -33,3 +43,4 @@ describe('App', () => {
       .toContain('Gestor de Reformes');
   });
 });
+

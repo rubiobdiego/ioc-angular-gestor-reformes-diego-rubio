@@ -14,29 +14,55 @@
     </p>
   </header>
 
+  <app-formulari-nova-tasca
+    (creada)="seleccionarTasca($event)"
+  />
+
   <app-filtres-tasques
     (aplicarFiltres)="aplicarFiltres($event)"
     (restablirFiltres)="restablirFiltres()"
   />
 
   <div class="distribucio">
-    <section aria-labelledby="titol-tasques">
+    <section
+      aria-labelledby="titol-tasques"
+      [attr.aria-busy]="estatServei().fase === 'carregant'"
+    >
       <h2 id="titol-tasques">Tasques de la reforma</h2>
 
       <p class="comptador" role="status">
-        Resultats: {{ tasquesVisibles.length }} de {{ tasques.length }}
+        @if (estatServei().fase === 'carregant') {
+          Carregant tasques...
+        } @else if (estatServei().fase === 'exit') {
+          Resultats: {{ estatServei().tasques.length }}
+          de {{ estatServei().total }}
+        }
       </p>
 
-      @if (tasquesVisibles.length > 0) {
-        <app-llista-tasques
-          [tasques]="tasquesVisibles"
-          [idSeleccionat]="tascaSeleccionada?.id ?? null"
-          (seleccionar)="seleccionarTasca($event)"
-        />
-      } @else {
-        <p class="sense-resultats">
-          No s'han trobat tasques amb aquests filtres.
-        </p>
+      @if (estatServei().fase === 'error') {
+        <div class="banner-error" role="alert">
+          <p>
+            <strong>Error de càrrega.</strong>
+            {{ estatServei().error }}
+          </p>
+          <button type="button" (click)="reintentar()">
+            Reintentar
+          </button>
+        </div>
+      }
+
+      @if (estatServei().fase === 'exit') {
+        @if (estatServei().tasques.length > 0) {
+          <app-llista-tasques
+            [tasques]="estatServei().tasques"
+            [idSeleccionat]="tascaSeleccionada()?.id ?? null"
+            (seleccionar)="seleccionarTasca($event)"
+          />
+        } @else {
+          <p class="sense-resultats">
+            No s'han trobat tasques amb aquests filtres.
+          </p>
+        }
       }
     </section>
 
@@ -47,7 +73,7 @@
     >
       <h2 id="titol-detall">Detall de la tasca</h2>
 
-      @if (tascaSeleccionada; as tasca) {
+      @if (tascaSeleccionada(); as tasca) {
         <h3>{{ tasca.titol }}</h3>
 
         <p>{{ tasca.descripcio }}</p>
@@ -55,6 +81,9 @@
         <dl>
           <dt>Categoria</dt>
           <dd>{{ tasca.categoria }}</dd>
+
+          <dt>Estat</dt>
+          <dd>{{ tasca.estat }}</dd>
 
           <dt>Data prevista</dt>
           <dd>{{ tasca.dataPrevista | date:'dd/MM/yyyy' }}</dd>
@@ -74,3 +103,4 @@
 </main>
 
 <router-outlet />
+

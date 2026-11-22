@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { LlistaTasquesComponent } from './components/llista-tasques/llista-tasques.component';
 import { FiltresTasquesComponent } from './components/filtres-tasques/filtres-tasques.component';
-import type { FiltresTasques } from './components/filtres-tasques/filtres-tasques.component';
+import { FormulariNovaTascaComponent } from './components/formulari-nova-tasca/formulari-nova-tasca.component';
 import { TasquesService } from './services/tasques.service';
+import type { CriterisTasques } from './models/criteris-tasques.model';
 import type { Tasca } from './models/tasca.model';
 
 @Component({
@@ -14,6 +14,7 @@ import type { Tasca } from './models/tasca.model';
     DatePipe,
     LlistaTasquesComponent,
     FiltresTasquesComponent,
+    FormulariNovaTascaComponent,
   ],
   selector: 'app-root',
   styleUrl: './app.component.scss',
@@ -22,81 +23,37 @@ import type { Tasca } from './models/tasca.model';
 export class App {
   public readonly serveiTasques = inject(TasquesService);
   public readonly nomAplicacio = 'Gestor de Reformes';
+  public readonly estatServei = this.serveiTasques.estat;
 
-  private readonly dades = signal<Tasca[]>([]);
+  private readonly idSeleccionat = signal<number | null>(null);
 
-  private readonly criteris = signal<FiltresTasques>({
-    text: '',
-    categoria: '',
+  public readonly tascaSeleccionada = computed(() => {
+    const id = this.idSeleccionat();
+
+    return this.estatServei().tasques.find((tasca) => tasca.id === id)
+      ?? null;
   });
-
-  private readonly visibles = computed(() => {
-    const filtres = this.criteris();
-    const text = filtres.text.trim().toLowerCase();
-
-    return this.dades().filter((tasca) => {
-      const contingut = (
-        tasca.titol + ' ' + tasca.descripcio
-      ).toLowerCase();
-
-      const coincideixText = contingut.includes(text);
-
-      const coincideixCategoria =
-        filtres.categoria === ''
-        || tasca.categoria === filtres.categoria;
-
-      return coincideixText && coincideixCategoria;
-    });
-  });
-
-  public tascaSeleccionada: Tasca | null = null;
-
-  public get tasques(): Tasca[] {
-    return this.dades();
-  }
-
-  public get tasquesVisibles(): Tasca[] {
-    return this.visibles();
-  }
 
   constructor() {
-    this.serveiTasques.obtenirTasques()
-      .pipe(takeUntilDestroyed())
-      .subscribe({
-        next: (tasques) => {
-          this.dades.set(tasques);
-        },
-        error: (error: unknown) => {
-          console.error(
-            "No s'han pogut carregar les tasques.",
-            error
-          );
-        },
-      });
+    this.serveiTasques.carregarTot();
   }
 
   public seleccionarTasca(tasca: Tasca): void {
-    this.tascaSeleccionada = tasca;
+    this.idSeleccionat.set(tasca.id);
   }
 
-  public aplicarFiltres(filtres: FiltresTasques): void {
-    this.criteris.set(filtres);
-
-    const idSeleccionat = this.tascaSeleccionada?.id;
-
-    if (!this.tasquesVisibles.some(
-      (tasca) => tasca.id === idSeleccionat
-    )) {
-      this.tascaSeleccionada = null;
-    }
+  public aplicarFiltres(criteris: CriterisTasques): void {
+    this.idSeleccionat.set(null);
+    this.serveiTasques.cercar(criteris);
   }
 
   public restablirFiltres(): void {
-    this.criteris.set({
-      text: '',
-      categoria: '',
-    });
+    this.idSeleccionat.set(null);
+    this.serveiTasques.carregarTot();
+  }
 
-    this.tascaSeleccionada = null;
+  public reintentar(): void {
+    this.serveiTasques.reintentar();
   }
 }
+

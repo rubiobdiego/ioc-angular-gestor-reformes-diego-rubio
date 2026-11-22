@@ -97,6 +97,16 @@
       "estat": "pendent",
       "hores_estimades": "3",
       "destacada": false
+    },
+    {
+      "nom": "Revisar acabats finals",
+      "descripcio": "Comprovar els acabats",
+      "categoria": "acabats",
+      "data_prevista": "2026-11-23",
+      "hores_estimades": 2,
+      "estat": "pendent",
+      "destacada": false,
+      "id": 11
     }
   ]
 }

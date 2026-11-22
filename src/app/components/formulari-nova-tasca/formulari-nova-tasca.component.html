@@ -1,0 +1,132 @@
+<details class="alta">
+  <summary>Crear una tasca</summary>
+
+  <div class="confirmacio" role="status">
+    @if (serveiTasques.guardant()) {
+      <p>Desant la tasca...</p>
+    }
+
+    @if (tascaCreada(); as tasca) {
+      <p>
+        Tasca creada correctament:
+        <strong>{{ tasca.titol }}</strong>
+        (ID: {{ tasca.id }}).
+      </p>
+    }
+  </div>
+
+  <div class="error" role="alert">
+    {{ serveiTasques.errorGuardat() }}
+  </div>
+
+  @if (!tascaCreada()) {
+    <p>Les tasques noves es creen amb l'estat Pendent.</p>
+
+    <form [formGroup]="formulari" (ngSubmit)="guardar()">
+      <fieldset [disabled]="serveiTasques.guardant()">
+        <legend>Dades de la tasca</legend>
+
+        <div class="camps">
+          <div class="camp ample">
+            <label for="nova-tasca-nom">Títol</label>
+            <input
+              id="nova-tasca-nom"
+              type="text"
+              formControlName="nom"
+              required
+              aria-describedby="nova-tasca-nom-error"
+              [attr.aria-invalid]="formulari.controls.nom.touched
+                && formulari.controls.nom.invalid"
+            />
+            <div id="nova-tasca-nom-error" class="error">
+              @if (formulari.controls.nom.touched
+                && formulari.controls.nom.invalid) {
+                <p>Escriu un títol que contingui text.</p>
+              }
+            </div>
+          </div>
+
+          <div class="camp ample">
+            <label for="nova-tasca-descripcio">Descripció (opcional)</label>
+            <textarea
+              id="nova-tasca-descripcio"
+              rows="2"
+              maxlength="500"
+              formControlName="descripcio"
+              aria-describedby="nova-tasca-descripcio-ajuda"
+            ></textarea>
+            <small id="nova-tasca-descripcio-ajuda">
+              Màxim 500 caràcters.
+            </small>
+          </div>
+
+          <div class="camp">
+            <label for="nova-tasca-categoria">Categoria</label>
+            <select
+              id="nova-tasca-categoria"
+              formControlName="categoria"
+              required
+            >
+              <option value="preparacio">Preparació</option>
+              <option value="installacions">Instal·lacions</option>
+              <option value="acabats">Acabats</option>
+              <option value="altres">Altres</option>
+            </select>
+          </div>
+
+          <div class="camp">
+            <label for="nova-tasca-data">Data prevista</label>
+            <input
+              id="nova-tasca-data"
+              type="date"
+              formControlName="data_prevista"
+              required
+              aria-describedby="nova-tasca-data-error"
+              [attr.aria-invalid]="formulari.controls.data_prevista.touched
+                && formulari.controls.data_prevista.invalid"
+            />
+            <div id="nova-tasca-data-error" class="error">
+              @if (formulari.controls.data_prevista.touched
+                && formulari.controls.data_prevista.invalid) {
+                <p>Indica la data prevista.</p>
+              }
+            </div>
+          </div>
+
+          <div class="camp">
+            <label for="nova-tasca-hores">Hores estimades</label>
+            <input
+              id="nova-tasca-hores"
+              type="number"
+              min="0"
+              step="any"
+              formControlName="hores_estimades"
+              required
+              aria-describedby="nova-tasca-hores-error"
+              [attr.aria-invalid]="formulari.controls.hores_estimades.touched
+                && formulari.controls.hores_estimades.invalid"
+            />
+            <div id="nova-tasca-hores-error" class="error">
+              @if (formulari.controls.hores_estimades.touched
+                && formulari.controls.hores_estimades.invalid) {
+                <p>Indica un nombre d'hores igual o superior a zero.</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="formulari.invalid || serveiTasques.guardant()"
+        >
+          Crear tasca
+        </button>
+      </fieldset>
+    </form>
+  } @else {
+    <button type="button" (click)="prepararNova()">
+      Crear una altra tasca
+    </button>
+  }
+</details>
+
