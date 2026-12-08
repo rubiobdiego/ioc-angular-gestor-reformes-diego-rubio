@@ -1,0 +1,39 @@
+<section
+  aria-labelledby="titol-estadistiques"
+  [attr.aria-busy]="estat().fase === 'carregant'"
+>
+  <h2 id="titol-estadistiques">Estadístiques de la reforma</h2>
+  <p>Resum de totes les tasques de la reforma.</p>
+
+  @if (estat().fase === 'carregant') {
+    <p role="status">Carregant estadístiques...</p>
+  } @else if (estat().fase === 'error') {
+    <div class="banner-error" role="alert">
+      <p>{{ estat().error }}</p>
+      <button type="button" (click)="reintentar()">Reintentar</button>
+    </div>
+  } @else {
+    <dl class="resum">
+      <div>
+        <dt>Total de tasques</dt>
+        <dd>{{ resum().total }}</dd>
+      </div>
+      <div>
+        <dt>Pendents</dt>
+        <dd>{{ resum().pendents }}</dd>
+      </div>
+      <div>
+        <dt>En curs</dt>
+        <dd>{{ resum().enCurs }}</dd>
+      </div>
+      <div>
+        <dt>Completades</dt>
+        <dd>{{ resum().completades }}</dd>
+      </div>
+      <div>
+        <dt>Hores estimades</dt>
+        <dd>{{ resum().hores }} h</dd>
+      </div>
+    </dl>
+  }
+</section>

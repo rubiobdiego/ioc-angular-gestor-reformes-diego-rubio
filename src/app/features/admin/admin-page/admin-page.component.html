@@ -1,0 +1,15 @@
+<section aria-labelledby="titol-gestio">
+  <h2 id="titol-gestio">Gestió de tasques</h2>
+
+  @if (auth.usuari(); as usuari) {
+    <p role="status">
+      Sessió iniciada com a <strong>{{ usuari.nom }}</strong>.
+    </p>
+  }
+
+  <p>Des d'aquí pots crear les tasques de la reforma.</p>
+
+  <app-formulari-nova-tasca />
+
+  <p><a routerLink="/tasques">Tornar al llistat de tasques</a></p>
+</section>

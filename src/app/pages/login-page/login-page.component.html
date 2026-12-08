@@ -1,0 +1,85 @@
+<section class="acces" aria-labelledby="titol-acces">
+  <h2 id="titol-acces">Accés al Gestor de Reformes</h2>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (auth.errorPersistencia()) {
+    <p class="avis" role="status">
+      No s'ha pogut actualitzar la sessió al navegador.
+    </p>
+  }
+
+  @if (auth.usuari(); as usuari) {
+    <p role="status">
+      Sessió iniciada com a <strong>{{ usuari.nom }}</strong>.
+    </p>
+
+    <div class="accions">
+      <button
+        type="button"
+        (click)="continuar()"
+        [disabled]="navegant()"
+      >
+        Continuar
+      </button>
+      <button
+        type="button"
+        (click)="sortir()"
+        [disabled]="navegant()"
+      >
+        Tancar sessió
+      </button>
+    </div>
+  } @else {
+    <p>Inicia sessió per gestionar les tasques de la reforma.</p>
+
+    @if (returnUrl() !== '/tasques') {
+      <p role="status">
+        Després d'entrar, tornaràs a la pàgina sol·licitada.
+      </p>
+    }
+
+    <form [formGroup]="formulari" (ngSubmit)="entrar()">
+      <div class="camp">
+        <label for="login-usuari">Usuari</label>
+        <input
+          id="login-usuari"
+          type="text"
+          formControlName="nom"
+          autocomplete="username"
+          required
+        />
+        @if (formulari.controls.nom.invalid
+          && formulari.controls.nom.touched) {
+          <p class="error" role="alert">Escriu el nom d'usuari.</p>
+        }
+      </div>
+
+      <div class="camp">
+        <label for="login-contrasenya">Contrasenya</label>
+        <input
+          id="login-contrasenya"
+          type="password"
+          formControlName="contrasenya"
+          autocomplete="current-password"
+          required
+        />
+        @if (formulari.controls.contrasenya.invalid
+          && formulari.controls.contrasenya.touched) {
+          <p class="error" role="alert">Escriu la contrasenya.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="formulari.invalid || navegant()"
+      >
+        Entrar
+      </button>
+    </form>
+  }
+
+  <p><a routerLink="/tasques">Tornar a les tasques</a></p>
+</section>

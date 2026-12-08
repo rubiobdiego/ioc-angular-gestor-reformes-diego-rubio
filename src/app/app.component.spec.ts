@@ -1,40 +1,24 @@
 import { TestBed } from '@angular/core/testing';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app.component';
-import { environment } from '../environments/environment';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClientTesting()],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  afterEach(() => {
-    TestBed.inject(HttpTestingController).verify();
-  });
-
-  function crearApp() {
+  it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
 
-    TestBed.inject(HttpTestingController)
-      .expectOne(environment.apiUrl + '/tasques')
-      .flush([]);
-
-    return fixture;
-  }
-
-  it('should create the app', () => {
-    const fixture = crearApp();
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('should render title', async () => {
-    const fixture = crearApp();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -43,4 +27,3 @@ describe('App', () => {
       .toContain('Gestor de Reformes');
   });
 });
-
