@@ -40,13 +40,11 @@ export const routes: Routes = [
     data: { breadcrumb: 'Accés' },
   },
   {
-    path: 'admin/nova',
+    path: 'admin',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/admin/admin-page/admin-page.component')
-        .then((component) => component.AdminPageComponent),
-    title: 'Gestió | Gestor de Reformes',
-    data: { breadcrumb: 'Gestió' },
+    loadChildren: () =>
+      import('./features/admin/admin.routes')
+        .then((module) => module.ADMIN_ROUTES),
   },
   {
     path: '**',
