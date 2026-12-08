@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, type OnDestroy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import type { CategoriaTasca } from '../../models/tasca.model';
@@ -17,7 +17,7 @@ import {
   templateUrl: './filtres-tasques.component.html',
   styleUrl: './filtres-tasques.component.scss',
 })
-export class FiltresTasquesComponent {
+export class FiltresTasquesComponent implements OnDestroy {
   private readonly fb = inject(FormBuilder);
   private readonly serveiTasques = inject(TasquesService);
 
@@ -42,6 +42,23 @@ export class FiltresTasquesComponent {
     this.formulari.statusChanges,
     { initialValue: this.formulari.status },
   );
+
+  @Input()
+  public set criterisInicials(criteris: CriterisTasques) {
+    const valors = this.formulari.getRawValue();
+    if (valors.text === criteris.text && valors.categoria === criteris.categoria) {
+      return;
+    }
+
+    if (valors.text !== criteris.text) {
+      this.formulari.controls.text.setValue(criteris.text);
+    }
+    if (valors.categoria !== criteris.categoria) {
+      this.formulari.controls.categoria.setValue(criteris.categoria);
+    }
+    this.formulari.markAsPristine();
+    this.formulari.markAsUntouched();
+  }
 
   @Output()
   public readonly aplicarFiltres = new EventEmitter<CriterisTasques>();
@@ -83,5 +100,11 @@ export class FiltresTasquesComponent {
 
   public revalidar(): void {
     this.formulari.controls.text.updateValueAndValidity();
+  }
+
+  public ngOnDestroy(): void {
+    const text = this.formulari.controls.text;
+    text.clearAsyncValidators();
+    text.updateValueAndValidity({ emitEvent: false });
   }
 }

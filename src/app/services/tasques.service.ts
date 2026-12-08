@@ -111,6 +111,12 @@ export class TasquesService {
     );
   }
 
+  public obtenirPerId(id: number): Observable<Tasca> {
+    return this.http.get<TascaApi>(this.url + '/' + id).pipe(
+      map(adaptarTascaApi),
+    );
+  }
+
   public cercar(criteris: CriterisTasques): void {
     this.ultimaConsulta = {
       text: criteris.text.trim(),
@@ -158,4 +164,3 @@ export class TasquesService {
     return "No s'han pogut preparar les dades rebudes.";
   }
 }
-

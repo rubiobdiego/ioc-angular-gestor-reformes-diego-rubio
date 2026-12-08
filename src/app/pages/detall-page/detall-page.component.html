@@ -1,0 +1,72 @@
+<section
+  aria-labelledby="titol-detall-pagina"
+  [attr.aria-busy]="estat().fase === 'carregant'"
+>
+  <h2 id="titol-detall-pagina">Detall de la tasca</h2>
+
+  @if (estat().fase === 'carregant') {
+    <p role="status">Carregant tasca...</p>
+  } @else if (estat().tasca; as tasca) {
+    <article class="detall">
+      <h3>{{ tasca.titol }}</h3>
+      <app-etiqueta-categoria [categoria]="tasca.categoria" />
+
+      @if (tasca.destacada) {
+        <p class="destacada">Tasca destacada</p>
+      }
+
+      <nav class="pestanyes" aria-label="Seccions de la tasca">
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'descripcio' }"
+          queryParamsHandling="merge"
+          [class.actiu]="pestanya() === 'descripcio'"
+          [attr.aria-current]="pestanya() === 'descripcio' ? 'page' : null"
+        >
+          Descripció
+        </a>
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'planificacio' }"
+          queryParamsHandling="merge"
+          [class.actiu]="pestanya() === 'planificacio'"
+          [attr.aria-current]="pestanya() === 'planificacio' ? 'page' : null"
+        >
+          Planificació
+        </a>
+      </nav>
+
+      @if (pestanya() === 'descripcio') {
+        <section aria-labelledby="titol-descripcio">
+          <h4 id="titol-descripcio">Descripció</h4>
+          <p>{{ tasca.descripcio }}</p>
+        </section>
+      } @else {
+        <section aria-labelledby="titol-planificacio">
+          <h4 id="titol-planificacio">Planificació</h4>
+          <dl>
+            <dt>Estat</dt>
+            <dd>{{ tasca.estat }}</dd>
+
+            <dt>Data prevista</dt>
+            <dd>{{ tasca.dataPrevista | date:'dd/MM/yyyy' }}</dd>
+
+            <dt>Hores estimades</dt>
+            <dd>{{ tasca.horesEstimades }} h</dd>
+          </dl>
+        </section>
+      }
+    </article>
+  } @else {
+    <div class="banner-error" role="alert">
+      <p>{{ estat().error }}</p>
+      <button type="button" (click)="reintentar()">Reintentar</button>
+    </div>
+  }
+
+  <p class="accions">
+    <button type="button" (click)="tornar()">
+      Tornar al llistat
+    </button>
+  </p>
+</section>

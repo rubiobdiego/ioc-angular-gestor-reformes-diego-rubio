@@ -16,6 +16,14 @@ export const routes: Routes = [
     data: { breadcrumb: 'Tasques' },
   },
   {
+    path: 'tasques/:id',
+    loadComponent: () =>
+      import('./pages/detall-page/detall-page.component')
+        .then((component) => component.DetallPageComponent),
+    title: 'Detall | Gestor de Reformes',
+    data: { breadcrumb: 'Detall de la tasca' },
+  },
+  {
     path: 'estadistiques',
     loadComponent: () =>
       import('./pages/estadistiques-page/estadistiques-page.component')

@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+h3 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.detall {
+  padding: 20px;
+  border: 1px solid #d6dfe8;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.pestanyes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.pestanyes a {
+  padding: 10px 14px;
+  border: 1px solid #235789;
+  border-radius: 4px;
+  color: #235789;
+  text-decoration: none;
+}
+
+.pestanyes a.actiu {
+  background-color: #235789;
+  color: white;
+}
+
+dt {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+dd {
+  margin: 4px 0 0;
+}
+
+.destacada {
+  color: #8a4b00;
+  font-weight: bold;
+}
+
+.banner-error {
+  padding: 16px;
+  border: 1px solid #b3261e;
+  border-radius: 8px;
+  background-color: #fff1f0;
+  color: #8a1c13;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #235789;
+  border-radius: 4px;
+  background-color: #235789;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b35b00;
+  outline-offset: 3px;
+}
+
+.accions {
+  margin-bottom: 0;
+}

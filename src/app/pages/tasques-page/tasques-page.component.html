@@ -1,82 +1,46 @@
 <app-filtres-tasques
+  [criterisInicials]="criteris()"
   (aplicarFiltres)="aplicarFiltres($event)"
   (restablirFiltres)="restablirFiltres()"
 />
 
-<div class="distribucio">
-  <section
-    aria-labelledby="titol-tasques"
-    [attr.aria-busy]="estatServei().fase === 'carregant'"
-  >
-    <h2 id="titol-tasques">Tasques de la reforma</h2>
+<section
+  aria-labelledby="titol-tasques"
+  [attr.aria-busy]="estatServei().fase === 'carregant'"
+>
+  <h2 id="titol-tasques">Tasques de la reforma</h2>
 
-    <p class="comptador" role="status">
-      @if (estatServei().fase === 'carregant') {
-        Carregant tasques...
-      } @else if (estatServei().fase === 'exit') {
-        Resultats: {{ estatServei().tasques.length }}
-        de {{ estatServei().total }}
-      }
-    </p>
-
-    @if (estatServei().fase === 'error') {
-      <div class="banner-error" role="alert">
-        <p>
-          <strong>Error de càrrega.</strong>
-          {{ estatServei().error }}
-        </p>
-        <button type="button" (click)="reintentar()">
-          Reintentar
-        </button>
-      </div>
+  <p class="comptador" role="status">
+    @if (estatServei().fase === 'carregant') {
+      Carregant tasques...
+    } @else if (estatServei().fase === 'exit') {
+      Resultats: {{ estatServei().tasques.length }}
+      de {{ estatServei().total }}
     }
+  </p>
 
-    @if (estatServei().fase === 'exit') {
-      @if (estatServei().tasques.length > 0) {
-        <app-llista-tasques
-          [tasques]="estatServei().tasques"
-          [idSeleccionat]="tascaSeleccionada()?.id ?? null"
-          (seleccionar)="seleccionarTasca($event)"
-        />
-      } @else {
-        <p class="sense-resultats">
-          No s'han trobat tasques amb aquests filtres.
-        </p>
-      }
-    }
-  </section>
+  @if (estatServei().fase === 'error') {
+    <div class="banner-error" role="alert">
+      <p>
+        <strong>Error de càrrega.</strong>
+        {{ estatServei().error }}
+      </p>
+      <button type="button" (click)="reintentar()">
+        Reintentar
+      </button>
+    </div>
+  }
 
-  <aside
-    class="detall"
-    aria-labelledby="titol-detall"
-    aria-live="polite"
-  >
-    <h2 id="titol-detall">Detall de la tasca</h2>
-
-    @if (tascaSeleccionada(); as tasca) {
-      <h3>{{ tasca.titol }}</h3>
-
-      <p>{{ tasca.descripcio }}</p>
-
-      <dl>
-        <dt>Categoria</dt>
-        <dd>{{ tasca.categoria }}</dd>
-
-        <dt>Estat</dt>
-        <dd>{{ tasca.estat }}</dd>
-
-        <dt>Data prevista</dt>
-        <dd>{{ tasca.dataPrevista | date:'dd/MM/yyyy' }}</dd>
-
-        <dt>Hores estimades</dt>
-        <dd>{{ tasca.horesEstimades }}</dd>
-      </dl>
-
-      @if (tasca.destacada) {
-        <p class="destacada">Tasca destacada</p>
-      }
+  @if (estatServei().fase === 'exit') {
+    @if (estatServei().tasques.length > 0) {
+      <app-llista-tasques
+        [tasques]="estatServei().tasques"
+        (seleccionar)="seleccionarTasca($event)"
+      />
     } @else {
-      <p>Selecciona una tasca per consultar-ne el detall.</p>
+      <p class="sense-resultats">
+        No s'han trobat tasques amb aquests filtres.
+      </p>
     }
-  </aside>
-</div>
+  }
+</section>
