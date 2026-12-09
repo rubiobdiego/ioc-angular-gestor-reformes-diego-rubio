@@ -1,164 +1,184 @@
 # Gestor de Reformes
 
-## Autor i descripció
+## Autor i projecte
 
-Diego Alexander Rubio Beltran.
+Diego Alexander Rubio Beltran. Projecte de Programació Avançada amb Angular
+(EAC1–EAC4, unitat 4 / RA4).
 
-Projecte de Programació Avançada amb Angular, EAC3 de la unitat 3 (RA3).
+Aplicació per consultar les tasques d'una reforma, cercar per text i categoria,
+obrir el detall i la planificació d'una tasca, veure estadístiques i crear tasques
+des d'una zona de gestió protegida. L'API local de json-server conté 11 tasques
+després de la prova de creació de l'EAC3.
 
-L'aplicació permet consultar tasques de reformes, cercar per text i categoria,
-veure el detall d'una tasca i crear-ne de noves.
+- Carpeta: `ioc-angular-gestor-reformes-diego-rubio`.
+- Branca del lliurament: `ra4-navegacio`.
+- [Repositori públic](https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio).
+- [Branca ra4-navegacio](https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio/tree/ra4-navegacio).
 
-Les dades s'obtenen d'una API local amb json-server. El fitxer de dades conté
-11 tasques després de la prova de creació amb POST.
+## Entorn i execució
 
-## Versions utilitzades
+Node.js 24.15.0 o superior, npm 11.x, Angular CLI 22.x, Angular 22.x,
+TypeScript 6.x, Angular CDK 22.x, json-server 0.17.4 i Vitest 5.x.
+Components standalone, SCSS i aplicació sense SSR.
 
-| Eina | Versió |
-| --- | --- |
-| Node.js | 24.15.0 |
-| npm | 11.12.1 |
-| Angular CLI | 22.2.1 |
-| Angular | 22.2.1 |
-| TypeScript | 6.0.3 |
-| Git | 2.54.0.windows.1 |
-| json-server | 0.17.4 |
-| Vitest | 5.0.3 |
+Per instal·lar el projecte des de zero, executeu les comandes per separat:
 
-## Projecte i branca
+```cmd
+git clone --branch ra4-navegacio https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio.git
+```
 
-- Carpeta: ioc-angular-gestor-reformes-diego-rubio
-- Branca de treball: ra3-serveis
-- Components standalone, routing i estils SCSS.
-- Projecte sense SSR.
-
-[Repositori públic](https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio)
-
-[Branca ra3-serveis](https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio/tree/ra3-serveis)
-
-## Comanda original de creació
-
-~~~cmd
-ng new ioc-angular-gestor-reformes-diego-rubio --routing --style=scss --ssr=false --standalone=true --file-name-style-guide=2016 --skip-git=true --package-manager=npm --defaults
-~~~
-
-## Instal·lació
-
-Per descarregar la branca de l'EAC3 i instal·lar les dependències,
-executeu les comandes una per una:
-
-~~~cmd
-git clone --branch ra3-serveis https://github.com/rubiobdiego/ioc-angular-gestor-reformes-diego-rubio.git
-~~~
-
-~~~cmd
+```cmd
 cd ioc-angular-gestor-reformes-diego-rubio
-~~~
+```
 
-~~~cmd
+```cmd
 npm install
-~~~
+```
 
-## Execució de l'API i d'Angular
+En un primer terminal dins del projecte, engegueu l'API:
 
-Cal mantenir dos terminals oberts dins de la carpeta del projecte.
-
-En el primer terminal, arrenqueu l'API:
-
-~~~cmd
+```cmd
 npm run api
-~~~
+```
 
-En el segon terminal, arrenqueu Angular:
+En un segon terminal, engegueu Angular:
 
-~~~cmd
+```cmd
 ng serve
-~~~
+```
 
-- Aplicació: [http://localhost:4200](http://localhost:4200)
-- API de tasques: [http://localhost:4301/tasques](http://localhost:4301/tasques)
-- Fitxer de dades: tools/api/tasques.json
-- URL base centralitzada a src/environments/environment.ts
+Aplicació: http://localhost:4200/; API: http://localhost:4301/tasques.
+L'API llegeix i actualitza `tools/api/tasques.json`; l'URL base és a
+`src/environments/environment.ts`. Un POST vàlid persisteix la tasca al JSON.
 
-json-server és una dependència local del projecte. Les tasques creades amb
-POST es guarden al fitxer JSON.
+Per comprovar la compilació i les proves:
 
-## Proves i compilació
-
-Per executar les proves una vegada:
-
-~~~cmd
-npm test -- --watch=false
-~~~
-
-Hi ha 7 proves: 2 del component principal, 3 de les consultes del servei
-i 2 de la creació amb POST.
-
-Per generar la compilació de producció:
-
-~~~cmd
+```cmd
 npm run build
-~~~
+```
 
-El resultat es genera dins de dist/ioc-angular-gestor-reformes-diego-rubio.
+```cmd
+npm test -- --watch=false
+```
 
-## Serveis, models i dades
+Les set proves actuals cobreixen el component principal (2), les consultes
+del servei (3) i la creació amb POST (2). El build queda a
+`dist/ioc-angular-gestor-reformes-diego-rubio`.
 
-- src/app/services/tasques.service.ts: peticions GET i POST, adaptació de dades,
-  filtratge, estats de càrrega i error, i reintent de l'última consulta.
-- src/app/services/historial-cerques.service.ts: historial amb localStorage.
-- src/app/models/tasca-api.model.ts: estructura de la resposta de l'API.
-- src/app/models/tasca.model.ts: model intern de l'aplicació.
-- src/app/models/criteris-tasques.model.ts: criteris de cerca.
-- src/app/adaptadors/tasca.adaptador.ts: normalització de les dades.
+## Navegació i accés
 
-El flux de consultes utilitza switchMap per cancel·lar la petició anterior
-quan arriba una consulta nova. HttpClient queda encapsulat al servei.
-En aquest projecte Angular 22 s'utilitza sense afegir provideHttpClient()
-a app.config.ts.
+El mapa és a `src/app/app.routes.ts`; les rutes de gestió estan a
+`src/app/features/admin/admin.routes.ts`. La capçalera ofereix quatre
+destinacions amb `RouterLink` i `RouterLinkActive`: Tasques,
+Estadístiques, Gestió i Accés. `App` genera el fil d'Ariadna a partir de
+`data.breadcrumb` de la ruta activa.
 
-## Components i formularis
+| Ruta | Component o secció | Accés i funció |
+| --- | --- | --- |
+| `/` | Redirecció | Porta a `/tasques`. |
+| `/tasques` | `TasquesPageComponent` | Pública; catàleg, cerca i filtre. `loadComponent`. |
+| `/tasques/:id` | `DetallPageComponent` | Pública; detall d'una tasca de l'API. `loadComponent`. |
+| `/estadistiques` | `EstadistiquesPageComponent` | Pública; resum de totes les tasques. `loadComponent`. |
+| `/login` | `LoginPageComponent` | Pública; accés simulat i retorn a la ruta sol·licitada. `loadComponent`. |
+| `/admin/nova` | Secció `admin` → `AdminPageComponent` | Protegida per `authGuard`; `loadChildren` i formulari de creació. |
+| `**` | Redirecció comodí | Porta a `/tasques`. |
 
-Els components es troben a src/app/components:
+El llistat llegeix `?text=bany&categoria=Acabats` de la URL i recupera
+els filtres en tornar del detall o en prémer F5. Els botons de cerca i
+les targetes naveguen programàticament amb `Router`.
+`/tasques/10?tab=planificacio` mostra la pestanya de planificació;
+`tab=descripcio` mostra la descripció. El canvi de pestanya conserva
+`text` i `categoria` per tornar al llistat filtrat.
 
-- LlistaTasquesComponent: mostra les tasques i transmet la selecció.
-- TargetaTascaComponent: mostra el resum d'una tasca.
-- EtiquetaCategoriaComponent: mostra la categoria.
-- FiltresTasquesComponent: formulari reactiu de cerca i historial.
-- FormulariNovaTascaComponent: formulari reactiu per crear tasques.
+La ruta `/admin/nova` està protegida per
+`src/app/guards/auth.guard.ts` (`CanActivateFn`). Sense sessió, redirigeix
+a `/login?returnUrl=%2Fadmin%2Fnova`. Després d'un accés correcte, el
+formulari retorna a la destinació demanada. Credencials **simulades**:
+usuari `admin`, contrasenya `ioc2026`. L'estat reactiu és un `signal`
+a `src/app/services/auth.service.ts`; es restaura la sessió amb
+`localStorage`. És una simulació al navegador per a l'exercici.
 
-Els formularis utilitzen ReactiveFormsModule.
+## Arquitectura i dades
 
-La cerca exigeix almenys 3 caràcters després de netejar els espais.
-El validador de src/app/validadors/cerca.validator.ts comprova les
-coincidències a l'API amb una espera de 400 ms.
+| Directori | Responsabilitat |
+| --- | --- |
+| `src/app/pages/` | Pàgines públiques de tasques, detall, estadístiques i login. |
+| `src/app/features/admin/` | Rutes i pàgina de gestió carregades amb `loadChildren`. |
+| `src/app/components/` | Formularis, llista, targeta, etiqueta i resum reutilitzables. |
+| `src/app/services/` | Peticions HTTP, autenticació simulada i historial de cerques. |
+| `src/app/models/` | Tipus de tasca, API, criteris i usuari. |
+| `src/app/adaptadors/` | Normalització de tasques rebudes de l'API. |
+| `src/app/guards/` | Protecció de la zona de gestió. |
+| `src/app/validadors/` | Validació síncrona i asíncrona de la cerca. |
+| `tools/api/` | Fitxer JSON i servidor de dades local. |
+| `docs/` | Documentació dels serveis, models i formularis de l'EAC3. |
 
-El botó Aplicar queda desactivat mentre la cerca és invàlida o s'està validant.
-Restablir neteja els filtres i recupera totes les tasques.
+`TasquesService` encapsula GET i POST, adapta les dades i gestiona
+càrrega, error i reintent. `switchMap` cancel·la la consulta anterior
+quan es canvien els criteris. El formulari de cerca és reactiu: text
+d'almenys tres caràcters, validació contra l'API i historial de les
+cinc últimes cerques vàlides a `localStorage`. Recuperar una entrada
+omple el formulari; cal aplicar-la per actualitzar la URL.
 
-L'historial conserva les cinc últimes cerques vàlides i evita duplicats
-consecutius. Utilitza la clau gestor-reformes.historial-cerques.
-Una entrada recupera el text i la categoria al formulari; després es poden
-aplicar els filtres.
+El formulari de creació només es mostra a la zona protegida. Les
+tasques noves s'envien amb POST i es creen amb l'estat Pendent.
+Hi ha missatges de càrrega, error i confirmació, botó Reintentar,
+enllaç per saltar al contingut, etiquetes associades als controls i
+focus visible.
 
-El formulari de creació envia un POST, mostra la confirmació amb l'ID rebut
-i recarrega l'última consulta aplicada.
+## Càrrega i rendiment
 
-## Errors, accessibilitat i disseny responsive
+`src/app/app.config.ts` configura
+`provideRouter(routes, withPreloading(PreloadAllModules))`.
+Les pàgines utilitzen `loadComponent` i la secció `admin` utilitza
+`loadChildren` amb `admin.routes.ts`. La precàrrega pot descarregar
+rutes en segon pla després de l'entrada inicial; no substitueix el
+guard que protegeix la vista de gestió.
 
-- Banner d'error si falla la càrrega i botó Reintentar amb els últims criteris.
-- Missatges de càrrega, validació, error i confirmació.
-- Plantilles amb @if, @else i @for amb track.
-- Enllaç Saltar al contingut principal i focus visible.
-- Etiquetes label associades als camps.
-- Ús de role="status", role="alert" i aria-live.
-- Llista i detall amb CSS Grid; a 760 px o menys passen a una columna.
-- Camps i botons que s'adapten a l'espai disponible.
+`LlistaTasquesComponent` i `TargetaTascaComponent` declaren
+`ChangeDetectionStrategy.OnPush` explícitament. L'estat del servei
+s'ofereix amb signals i les consultes retornen nous arrays de
+tasques per a les entrades dels components.
 
-## Documentació tècnica
+`LlistaTasquesComponent` utilitza `ScrollingModule` d'Angular CDK,
+`cdk-virtual-scroll-viewport`, `*cdkVirtualFor` i `trackBy` per ID.
+`itemSize=380` coincideix amb l'alçada CSS de cada fila (380 px);
+el viewport només munta les targetes visibles i el buffer proper.
+Amb 11 tasques l'avantatge és modest, però evita un DOM proporcional
+a una llista futura molt més gran. La llista té desplaçament propi.
 
-- [Serveis i API](docs/serveis.md)
-- [Models i adaptador](docs/models.md)
-- [Formularis i validacions](docs/formularis.md)
+`EstadistiquesPageComponent` utilitza `@defer (on viewport)` per
+carregar `ResumEstadistiquesComponent` quan el resum és visible.
+Mentrestant hi ha un placeholder; el component de resum es genera
+en un chunk propi. Els totals continuen calculant-se sobre totes
+les tasques de l'API, independentment del filtre del llistat.
 
-Les captures de les comprovacions s'inclouen al document de resposta de l'EAC3.
+Build de producció de l'EAC4 (09/12/2026, `npm run build`):
+
+| Mètrica o chunk | Mida raw | Transferència estimada |
+| --- | ---: | ---: |
+| Càrrega inicial total | 306,42 kB | 85,40 kB |
+| `main` | 133,72 kB | 34,79 kB |
+| Chunk inicial compartit | 172,70 kB | 50,61 kB |
+| `tasques-page-component` | 42,57 kB | 11,48 kB |
+| `admin-page-component` | 8,23 kB | 2,65 kB |
+| `login-page-component` | 5,48 kB | 2,06 kB |
+| `detall-page-component` | 5,39 kB | 2,02 kB |
+| `estadistiques-page-component` | 2,79 kB | 1,24 kB |
+| `resum-estadistiques-component` | 1,60 kB | 721 bytes |
+| `admin-routes` | 191 bytes | 191 bytes |
+
+Abans de CDK i `@defer`, el build tenia 286,09 kB inicials;
+ara en té 306,42 kB (+20,33 kB). Per tant, no hi ha una reducció
+de bytes inicials: la virtualització redueix els nodes renderitzats
+i el resum diferit reparteix la càrrega de la secció d'estadístiques.
+Els noms i les mides dels fitxers poden variar en builds posteriors.
+
+## Documentació anterior
+
+- [Serveis i API](docs/serveis.md).
+- [Models i adaptador](docs/models.md).
+- [Formularis i validacions](docs/formularis.md).
+
+Les captures de navegació, protecció, llista virtual i build s'inclouen
+al document de resposta de l'EAC4.

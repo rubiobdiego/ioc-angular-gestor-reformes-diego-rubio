@@ -1,9 +1,19 @@
-<div class="llista">
-  @for (tasca of tasques; track tasca.id) {
+<cdk-virtual-scroll-viewport
+  class="viewport"
+  [itemSize]="alcadaElement"
+  [minBufferPx]="alcadaElement * 2"
+  [maxBufferPx]="alcadaElement * 4"
+  aria-label="Llista de tasques"
+  tabindex="0"
+>
+  <div
+    class="fila"
+    *cdkVirtualFor="let tasca of tasques; trackBy: identificarTasca"
+  >
     <app-targeta-tasca
       [tasca]="tasca"
       [seleccionada]="tasca.id === idSeleccionat"
       (seleccionar)="seleccionar.emit($event)"
     />
-  }
-</div>
+  </div>
+</cdk-virtual-scroll-viewport>

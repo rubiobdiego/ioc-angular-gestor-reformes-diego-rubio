@@ -1,5 +1,27 @@
-.llista {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+:host {
+  display: block;
+}
+
+.viewport {
+  display: block;
+  width: 100%;
+  height: min(70vh, 680px);
+  min-height: 360px;
+}
+
+.fila {
+  width: min(100%, 720px);
+  height: 380px;
+  box-sizing: border-box;
+  padding: 0 12px 12px 0;
+}
+
+app-targeta-tasca {
+  display: block;
+  height: 100%;
+}
+
+.viewport:focus-visible {
+  outline: 3px solid #b35b00;
+  outline-offset: 3px;
 }

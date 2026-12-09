@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import type { Tasca } from '../../models/tasca.model';
 import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categoria.component';
 
 @Component({
   selector: 'app-targeta-tasca',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [DatePipe, EtiquetaCategoriaComponent],
   templateUrl: './targeta-tasca.component.html',

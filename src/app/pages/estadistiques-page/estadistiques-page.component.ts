@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   Subject,
@@ -10,6 +10,7 @@ import {
 } from 'rxjs';
 import { TasquesService } from '../../services/tasques.service';
 import type { Tasca } from '../../models/tasca.model';
+import { ResumEstadistiquesComponent } from '../../components/resum-estadistiques/resum-estadistiques.component';
 
 interface EstatEstadistiques {
   fase: 'carregant' | 'exit' | 'error';
@@ -25,6 +26,7 @@ const ESTAT_CARREGA: EstatEstadistiques = {
 
 @Component({
   selector: 'app-estadistiques-page',
+  imports: [ResumEstadistiquesComponent],
   templateUrl: './estadistiques-page.component.html',
   styleUrl: './estadistiques-page.component.scss',
 })
@@ -52,20 +54,6 @@ export class EstadistiquesPageComponent {
     ),
     { initialValue: ESTAT_CARREGA },
   );
-
-  public readonly resum = computed(() => {
-    const tasques = this.estat().tasques;
-
-    return {
-      total: tasques.length,
-      pendents: tasques.filter((tasca) => tasca.estat === 'Pendent').length,
-      enCurs: tasques.filter((tasca) => tasca.estat === 'En curs').length,
-      completades: tasques.filter((tasca) =>
-        tasca.estat === 'Completada').length,
-      hores: tasques.reduce((total, tasca) =>
-        total + tasca.horesEstimades, 0),
-    };
-  });
 
   public reintentar(): void {
     this.recarregues.next();
